@@ -748,12 +748,19 @@
   /* ---------- Enquiry form ---------- */
   var form = document.getElementById("enquiry");
   if (form) {
+    var dateEl = document.getElementById("date");
+    var today = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    if (dateEl) {
+      dateEl.min = today();
+      dateEl.addEventListener("change", function () { var err = document.getElementById("date-err"); if (err && (!dateEl.value || dateEl.value >= today())) err.hidden = true; });
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var ok = true;
-      ["name", "email", "message"].forEach(function (id) {
+      ["name", "email", "date", "message"].forEach(function (id) {
         var el = document.getElementById(id), err = document.getElementById(id + "-err");
-        var bad = !el.value.trim() || (id === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+        if (!el || !err) return;
+        var bad = id === "date" ? (!!el.value && el.value < today()) : (!el.value.trim() || (id === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())));
         err.hidden = !bad; if (bad && ok) { el.focus(); ok = false; }
       });
       if (!ok) return;

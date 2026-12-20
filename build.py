@@ -1046,7 +1046,7 @@ contact = f'''<div class="wrap page-hero">
         </div>
         <div class="row">
           <div class="field"><label for="phone">{T("Telefon (valfritt)", "Phone (optional)")}</label><input id="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="date">{T("Datum", "Date")}</label><input id="date" type="date"></div>
+          <div class="field"><label for="date">{T("Datum", "Date")}</label><input id="date" type="date"><span class="err" id="date-err" hidden>{T("Välj ett datum från idag och framåt.", "Pick a date from today onwards.")}</span></div>
         </div>
         <div class="field"><label for="location">{T("Plats", "Location")}</label><input id="location" data-sv-placeholder="t.ex. Grand Hôtel, Stockholm" data-en-placeholder="e.g. Grand Hôtel, Stockholm" placeholder="t.ex. Grand Hôtel, Stockholm"></div>
         <div class="field"><label for="message">{T("Berätta mer", "The details")}</label><textarea id="message" data-sv-placeholder="Kort om projektet: vad det gäller, ungefär hur stort det är och annat som är bra att veta." data-en-placeholder="A few lines about the project: what it is, roughly how big, and anything else that's good to know." placeholder="Kort om projektet: vad det gäller, ungefär hur stort det är och annat som är bra att veta."></textarea><span class="err" id="message-err" hidden>{T("Skriv några rader om vad du planerar.", "Write a few lines about what you're planning.")}</span></div>
