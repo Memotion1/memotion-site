@@ -12,84 +12,90 @@
     "en": "Mikael Edström"
   },
   "about_003": {
-    "orig": "Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
-    "orig_en": "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings.",
-    "sv": "Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
-    "en": "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings."
+    "orig": "ME Motion är en studio för film och foto i Stockholm. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
+    "orig_en": "ME Motion is a film and photography studio in Stockholm. The work spans brand films, sport, events and weddings.",
+    "sv": "ME Motion är en studio för film och foto i Stockholm. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
+    "en": "ME Motion is a film and photography studio in Stockholm. The work spans brand films, sport, events and weddings."
   },
   "about_004": {
-    "orig": "Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.",
-    "orig_en": "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch.",
-    "sv": "Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.",
-    "en": "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch."
+    "orig": "Jag grundade ME Motion för att kunna ta varje projekt hela vägen, från första idé till färdig film, utan att uttrycket tappas på vägen. Därför sker planering, inspelning och klippning i egen regi, med samma krav på bild, ljud och berättande oavsett uppdrag.",
+    "orig_en": "I founded ME Motion to take every project all the way, from the first idea to the finished film, without the look getting lost along the way. That's why planning, filming and editing are all done in-house, held to the same standard for image, sound and storytelling whatever the brief.",
+    "sv": "Jag grundade ME Motion för att kunna ta varje projekt hela vägen, från första idé till färdig film, utan att uttrycket tappas på vägen. Därför sker planering, inspelning och klippning i egen regi, med samma krav på bild, ljud och berättande oavsett uppdrag.",
+    "en": "I founded ME Motion to take every project all the way, from the first idea to the finished film, without the look getting lost along the way. That's why planning, filming and editing are all done in-house, held to the same standard for image, sound and storytelling whatever the brief."
   },
   "about_005": {
+    "orig": "Målet är bilder som håller även när man ser dem en andra gång.",
+    "orig_en": "The aim is images that still hold up on a second watch.",
+    "sv": "Målet är bilder som håller även när man ser dem en andra gång.",
+    "en": "The aim is images that still hold up on a second watch."
+  },
+  "about_006": {
     "orig": "Uppdragsgivare i urval",
     "orig_en": "Selected clients",
     "sv": "Uppdragsgivare i urval",
     "en": "Selected clients"
   },
-  "about_006": {
+  "about_007": {
     "orig": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
     "orig_en": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
     "sv": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
     "en": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge"
   },
-  "about_007": {
+  "about_008": {
     "orig": "Arbetssätt",
     "orig_en": "Approach",
     "sv": "Arbetssätt",
     "en": "Approach"
   },
-  "about_008": {
+  "about_009": {
     "orig": "Varje uppdrag får sin egen ton",
     "orig_en": "Every project finds its own tone",
     "sv": "Varje uppdrag får sin egen ton",
     "en": "Every project finds its own tone"
   },
-  "about_009": {
+  "about_010": {
     "orig": "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.",
     "orig_en": "No two projects are alike. The look is shaped by what needs to be told, not the other way around.",
     "sv": "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.",
     "en": "No two projects are alike. The look is shaped by what needs to be told, not the other way around."
   },
-  "about_010": {
+  "about_011": {
     "orig": "Rätt format från början",
     "orig_en": "The right format from the start",
     "sv": "Rätt format från början",
     "en": "The right format from the start"
   },
-  "about_011": {
+  "about_012": {
     "orig": "Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.",
     "orig_en": "Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media.",
     "sv": "Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.",
     "en": "Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media."
   },
-  "about_012": {
+  "about_013": {
     "orig": "Detaljerna gör helheten",
     "orig_en": "The details make the whole",
     "sv": "Detaljerna gör helheten",
     "en": "The details make the whole"
   },
-  "about_013": {
+  "about_014": {
     "orig": "Ljus, ljud och klipp får samma omsorg som själva inspelningen.",
     "orig_en": "Light, sound and cut get the same care as the shoot itself.",
     "sv": "Ljus, ljud och klipp får samma omsorg som själva inspelningen.",
     "en": "Light, sound and cut get the same care as the shoot itself."
   },
-  "about_014": {
+  "about_015": {
     "orig": "Har du ett projekt på gång?",
     "orig_en": "Got a project in mind?",
     "sv": "Har du ett projekt på gång?",
     "en": "Got a project in mind?"
   },
-  "about_015": {
+  "about_016": {
     "orig": "Stockholm, Sverige",
     "orig_en": "Stockholm, Sweden",
     "sv": "Stockholm, Sverige",
     "en": "Stockholm, Sweden"
   },
-  "about_016": {
+  "about_017": {
     "orig": "Skicka ett meddelande",
     "orig_en": "Send a message",
     "sv": "Skicka ett meddelande",

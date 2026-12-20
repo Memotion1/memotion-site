@@ -692,7 +692,7 @@ home = f'''<section class="hero">
     {HERO_REEL}<span class="reel-big" aria-hidden="true">{RT_ICON}</span><button class="reel-toggle" type="button" aria-pressed="false">{RT_ICON}<span class="rt-label rt-l-pause">{T("Pausa", "Pause")}</span><span class="rt-label rt-l-play">{T("Spela", "Play")}</span></button></div>
     <div class="hero-copy">
       <div class="hero-title">
-        {T("Film och foto från Stockholm", "Film and photography from Stockholm", "h1")}
+        {T("Berättelser som berör", "Stories that move", "h1")}
         {T("Varumärkesfilm, idrott, evenemang och bröllop.", "Brand films, sport, events and weddings.", "p", 'class="hero-sub"')}
       </div>
       {BOOK_BTN}
@@ -822,14 +822,14 @@ def svc_panel(pid, scene, seed, eb, title, intro, lis, btn):
     </article>'''
 
 
-biz_panel = svc_panel("business", "interview", 12, ("Företag", "Companies"), ("Ert företag i bild", "Your business on camera"),
+biz_panel = svc_panel("business", "interview", 12, ("Företag", "Companies"), ("Er historia", "Your story"),
     ("Film och bilder som visar vilka ni är, från en halvdag hos er till större produktioner.", "Film and photography that show who you are, from a half-day shoot on site to larger productions."), [
         ("Varumärkes- och reklamfilm", "Brand and commercial film"),
         ("YouTube och korta klipp för sociala medier", "YouTube and short clips for social media"),
         ("Intervjuer och rekryteringsfilm", "Interviews and recruitment film"),
         ("Porträtt och produktbilder för webb och press", "Portraits and product images for web and press")], ("Berätta om projektet", "Tell me about the project"))
-evt_panel = svc_panel("event", "event", 23, ("Evenemang och idrott", "Events and sport"), ("Tävlingar, matcher och lanseringar", "Races, matches and launches"),
-    ("Motorsport, idrott, lanseringar och konferenser, fångade medan de pågår.", "Motorsport, sport, launches and conferences, captured as they happen."), [
+evt_panel = svc_panel("event", "event", 23, ("Evenemang", "Events"), ("Ögonblicket", "The moment"),
+    ("Lanseringar, konferenser, fester och sport, fångade medan de pågår.", "Launches, conferences, parties and sport, captured as they happen."), [
         ("En film som fångar stämningen", "A film that captures the atmosphere"),
         ("Ett kort klipp för sociala medier samma vecka", "A short social clip the same week"),
         ("Bilder redo att publicera dagen efter", "Images ready to post the next day"),
@@ -1036,8 +1036,9 @@ about = f'''<section>
     <div class="stack founder-copy">
       {T("Filmare och fotograf · Stockholm", "Filmmaker and photographer · Stockholm", "span", 'class="eyebrow"')}
       {T("Mikael Edström", "Mikael Edström", "h1", 'class="founder-name"')}
-      {T("Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.", "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings.", "p", 'class="lede"')}
-      {T("Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.", "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch.", "p", 'class="lede"')}
+      {T("ME Motion är en studio för film och foto i Stockholm. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.", "ME Motion is a film and photography studio in Stockholm. The work spans brand films, sport, events and weddings.", "p", 'class="lede"')}
+      {T("Jag grundade ME Motion för att kunna ta varje projekt hela vägen, från första idé till färdig film, utan att uttrycket tappas på vägen. Därför sker planering, inspelning och klippning i egen regi, med samma krav på bild, ljud och berättande oavsett uppdrag.", "I founded ME Motion to take every project all the way, from the first idea to the finished film, without the look getting lost along the way. That's why planning, filming and editing are all done in-house, held to the same standard for image, sound and storytelling whatever the brief.", "p", 'class="lede"')}
+      {T("Målet är bilder som håller även när man ser dem en andra gång.", "The aim is images that still hold up on a second watch.", "p", 'class="lede"')}
       <div class="clients">{T("Uppdragsgivare i urval", "Selected clients", "span", 'class="eyebrow"')}{T("Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge", "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge", "p", 'class="client-list"')}</div>
     </div>
   </div>

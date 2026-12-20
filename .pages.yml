@@ -257,7 +257,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: home_007
-    label: "Film och foto från Stockholm"
+    label: "Berättelser som berör"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -493,7 +493,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: services_005
-    label: "Ert företag i bild"
+    label: "Er historia"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -565,7 +565,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: services_014
-    label: "Tävlingar, matcher och lanseringar"
+    label: "Ögonblicket"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -573,7 +573,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: services_015
-    label: "Motorsport, idrott, lanseringar och konferenser, fångade medan de pågår."
+    label: "Lanseringar, konferenser, fester och sport, fångade medan de pågår."
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1187,7 +1187,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_003
-    label: "Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Upp…"
+    label: "ME Motion är en studio för film och foto i Stockholm. Uppdragen spänne…"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1195,7 +1195,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_004
-    label: "Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet …"
+    label: "Jag grundade ME Motion för att kunna ta varje projekt hela vägen, från…"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1203,7 +1203,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_005
-    label: "Uppdragsgivare i urval"
+    label: "Målet är bilder som håller även när man ser dem en andra gång."
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1211,7 +1211,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_006
-    label: "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished G…"
+    label: "Uppdragsgivare i urval"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1219,7 +1219,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_007
-    label: "Arbetssätt"
+    label: "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished G…"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1227,7 +1227,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_008
-    label: "Varje uppdrag får sin egen ton"
+    label: "Arbetssätt"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1235,7 +1235,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_009
-    label: "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska be…"
+    label: "Varje uppdrag får sin egen ton"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1243,7 +1243,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_010
-    label: "Rätt format från början"
+    label: "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska be…"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1251,7 +1251,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_011
-    label: "Materialet levereras i de format det ska användas i, från bred film ti…"
+    label: "Rätt format från början"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1259,7 +1259,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_012
-    label: "Detaljerna gör helheten"
+    label: "Materialet levereras i de format det ska användas i, från bred film ti…"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1267,7 +1267,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_013
-    label: "Ljus, ljud och klipp får samma omsorg som själva inspelningen."
+    label: "Detaljerna gör helheten"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1275,7 +1275,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_014
-    label: "Har du ett projekt på gång?"
+    label: "Ljus, ljud och klipp får samma omsorg som själva inspelningen."
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1283,7 +1283,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_015
-    label: "Stockholm, Sverige"
+    label: "Har du ett projekt på gång?"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}
@@ -1291,6 +1291,14 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: about_016
+    label: "Stockholm, Sverige"
+    type: object
+    fields:
+    - {name: orig, type: string, hidden: true}
+    - {name: orig_en, type: string, hidden: true}
+    - {name: sv, label: Svenska, type: text}
+    - {name: en, label: English, type: text}
+  - name: about_017
     label: "Skicka ett meddelande"
     type: object
     fields:
