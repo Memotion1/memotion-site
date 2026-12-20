@@ -509,7 +509,7 @@ content:
     - {name: sv, label: Svenska, type: text}
     - {name: en, label: English, type: text}
   - name: services_007
-    label: "Senaste uppdrag:"
+    label: "Utvalda projekt:"
     type: object
     fields:
     - {name: orig, type: string, hidden: true}

@@ -798,12 +798,12 @@ SVC_IMG = {k: media_url(SETTINGS.get(f"service_{k}_image")) for k in ("business"
 
 
 def recent_work(cat, n=3):
-    """Links to the latest projects of one kind, so the box shows real work next to the offer."""
+    """Links to a few projects of one kind, so the box shows real work next to the offer."""
     ps = [p for p in PROJECTS if p["category"] == cat][:n]
     if not ps:
         return ""
     links = " · ".join(f'<a href="work.html#{p["id"]}">{T(*[e(x) for x in two(p, "title")], edit=False)}</a>' for p in ps)
-    return f'<p class="svc-recent">{T("Senaste uppdrag:", "Recent work:")} {links}</p>'
+    return f'<p class="svc-recent">{T("Utvalda projekt:", "Selected work:")} {links}</p>'
 
 
 def svc_panel(pid, scene, seed, eb, title, intro, lis, btn):
