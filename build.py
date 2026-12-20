@@ -870,9 +870,9 @@ steps = [("01", "Samtalet", "The conversation", "Ett första samtal om idén, vi
 steps_html = "\n      ".join(f'<li class="tl-step"><span class="tl-dot">{n}</span>{T(hs, he, "h3")}{T(ps, pe, "p")}</li>' for n, hs, he, ps, pe in steps)
 
 addons = [("Resor", "Travel", "Ingår inom Stockholms län. Längre bilresor debiteras per mil, restid inräknad. Flyg och boende läggs till i offerten.", "Included within Stockholm county. Longer trips by car are charged per mil (10 km), travel time included. Flights and accommodation are added to the quote.", T("25 kr/mil", "25 kr/mil")),
-          ("Drönare", "Drone", "Flygbilder där det är tillåtet att flyga", "Drone shots where flying is allowed", "2 500 kr"),
-          ("Extra timme", "Extra hour", "Mer tid under dagen", "More time on the day", "1 200 kr"),
-          ("Råmaterial", "Raw footage", "Alla användbara klipp, sorterade per scen", "All usable clips, sorted by scene", "1 500 kr"),
+          ("Drönare", "Drone", "Flygbilder där det är tillåtet att flyga", "Drone shots where flying is allowed", "1 750 kr"),
+          ("Extra timme", "Extra hour", "Mer tid under dagen", "More time on the day", "850 kr"),
+          ("Råmaterial", "Raw footage", "Alla användbara klipp, sorterade per scen", "All usable clips, sorted by scene", "1 050 kr"),
           ("Expressleverans", "Express delivery", "Leverans på halva den vanliga tiden", "Delivery in half the usual time", "+30 %"),
           ("Tryckta bilder", "Printed frames", "Tio favoriter tryckta på arkivbeständigt papper", "Ten favourites on archival paper", "1 900 kr")]
 addon_html = "\n      ".join(f'<div class="addon"><div class="addon-top">{T(a, b, "h3")}<span class="addon-price">{p}</span></div>{T(c, d, "p")}</div>' for a, b, c, d, p in addons)
