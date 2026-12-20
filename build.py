@@ -214,11 +214,52 @@ def video_thumb(v):
     return f"https://{BUNNY}/{bunny_id(v)}/thumbnail.jpg"
 
 
-def frame(img, scene, seed, cls="", alt="", inner=""):
+THUMB_W = (480, 800, 1200, 1800)
+_THUMBS = {}
+
+
+def thumbs(url):
+    """Smaller WebP copies of an uploaded photo, made once per build, as an srcset list.
+    Phones and the Work grid then load a picture the size they show instead of the full upload. '' if not possible."""
+    if url in _THUMBS:
+        return _THUMBS[url]
+    out = ""
+    try:
+        from PIL import Image, ImageOps
+        path = urllib.parse.unquote(str(url).split("?")[0])
+        src = OUT / path.lstrip("/")
+        if path.startswith("/media/") and src.is_file():
+            with Image.open(src) as im:
+                im = ImageOps.exif_transpose(im)
+                if im.mode not in ("RGB", "L"):
+                    im = im.convert("RGB")
+                w0 = im.size[0]
+                parts = []
+                for w in THUMB_W:
+                    if w >= w0:
+                        break
+                    rel = f"media/_w{w}/{src.name}.webp"
+                    (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
+                    small = im.copy()
+                    small.thumbnail((w, 100000))
+                    small.save(OUT / rel, "WEBP", quality=78)
+                    parts.append(f"/{urllib.parse.quote(rel)} {w}w")
+                if parts:
+                    parts.append(f"{urllib.parse.quote(path)} {w0}w")
+                    out = ", ".join(parts)
+    except Exception as err:
+        print(f"note: no small copies of {url} ({err})")
+    _THUMBS[url] = out
+    return out
+
+
+def frame(img, scene, seed, cls="", alt="", inner="", sizes="(max-width: 760px) 100vw, 45vw"):
     """A picture box: the real image if there is one, otherwise the generated placeholder."""
     c = ("frame " + cls).strip()
     if img:
-        return f'<div class="{c}"><img src="{e(img)}" alt="{e(alt)}" loading="lazy" decoding="async">{inner}</div>'
+        ss = thumbs(img)
+        more = f' srcset="{e(ss)}" sizes="{sizes}"' if ss else ""
+        return f'<div class="{c}"><img src="{e(img)}"{more} alt="{e(alt)}" loading="lazy" decoding="async">{inner}</div>'
     return f'<div class="{c}" data-scene="{scene}" data-seed="{seed}">{inner}</div>'
 
 
@@ -326,14 +367,44 @@ FOOTER = f'''<footer class="site-footer">
 
 
 DESC = {
-    "index.html": ("ME Motion – film och foto i Stockholm för företag, evenemang och bröllop.",
-                   "ME Motion – film and photography in Stockholm for companies, events and weddings."),
+    "index.html": ("Film och foto i Stockholm: varumärkesfilm, idrott, evenemang och bröllop.",
+                   "Film and photography in Stockholm: brand films, sport, events and weddings."),
     "work.html": ("Utvalda filmer och bildserier från ME Motion.", "Selected films and photo series by ME Motion."),
     "services.html": ("Film och foto för företag, evenemang och bröllop. Bröllopspaket med fasta priser.",
                       "Film and photography for companies, events and weddings. Wedding packages with fixed prices."),
     "about.html": ("Om ME Motion och grundaren Mikael Edström.", "About ME Motion and its founder Mikael Edström."),
     "contact.html": ("Kontakta ME Motion för film och foto i Stockholm.", "Contact ME Motion for film and photography in Stockholm."),
 }
+
+
+_SHARE = []
+
+
+def share_image():
+    """The picture shown when someone shares a link to the site: 1200 x 630, from Site settings
+    ("Link preview picture"), otherwise the first home page project's cover. '' if none could be made."""
+    if _SHARE:
+        return _SHARE[0]
+    url = ""
+    try:
+        from PIL import Image, ImageOps
+        picks = [media_url(SETTINGS.get("share_image"))]
+        picks += [p["cover_url"] for p in PROJECTS if p.get("show_on_home")] + [p["cover_url"] for p in PROJECTS]
+        for c in picks:
+            path = urllib.parse.unquote(str(c or "").split("?")[0])
+            src = OUT / path.lstrip("/")
+            if not (path.startswith("/media/") and src.is_file()):
+                continue
+            with Image.open(src) as im:
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                im = ImageOps.fit(im, (1200, 630), getattr(Image, "Resampling", Image).LANCZOS)
+                im.save(OUT / "share.jpg", "JPEG", quality=85, progressive=True)
+            url = f"{SITE_URL}/share.jpg?v={hashlib.md5((OUT / 'share.jpg').read_bytes()).hexdigest()[:8]}"
+            break
+    except Exception as err:
+        print(f"note: no link preview picture ({err})")
+    _SHARE.append(url)
+    return url
 
 
 def page(name, title_sv, title_en, active, body, full=True):
@@ -346,7 +417,10 @@ def page(name, title_sv, title_en, active, body, full=True):
             f'<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{BRAND}">\n'
             f'<meta property="og:title" content="{e(title_sv)}">\n<meta property="og:description" content="{e(d_sv)}">\n'
-            f'<meta property="og:url" content="{url}">\n')
+            f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="sv_SE">\n')
+    if share_image():
+        meta += (f'<meta property="og:image" content="{e(share_image())}">\n<meta property="og:image:width" content="1200">\n'
+                 f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n')
     head = f'<title>{title_sv}</title>\n{BOOT}\n{FONTS}\n<link rel="stylesheet" href="styles.css?v={ASSET_V["styles.css"]}">\n'
     shell = (f'<span id="page-title" data-sv="{title_sv}" data-en="{title_en}" hidden></span>\n'
              f'<div class="layout">\n{sidebar(active)}\n<div class="main">\n<main>\n{body}\n</main>\n{FOOTER}\n</div>\n</div>\n' + (CAL_LOADER if BOOKING else "") + f'<script src="site.js?v={ASSET_V["site.js"]}"></script>\n')
@@ -460,7 +534,7 @@ def clip(p):
     play = f'<span class="play{" plus" if series else ""}" aria-hidden="true"></span>'
     t = [e(x) for x in two(p, "title")]
     return f'''<a class="clip{" wide" if wide else ""}" href="#{p["id"]}" data-project="{p["id"]}" data-cat="{cat}"{preview_attr(p)}>
-  {frame(p["cover_url"], p["scene"], p["seed"], "ratio-scope" if wide else "ratio-16x9", t[0], play)}
+  {frame(p["cover_url"], p["scene"], p["seed"], "ratio-scope" if wide else "ratio-16x9", t[0], play, "(max-width: 760px) 100vw, 60vw" if wide else "(max-width: 760px) 100vw, 34vw")}
   <div class="clip-meta">{T(*t, "h3", edit=False)}<span class="mono">{meta}</span></div>
 </a>'''
 
@@ -542,7 +616,7 @@ def lens_item(p):
     t = two(p, "title")
     title = T(e(t[0]), e(t[1]), "span", 'class="tile-title"', edit=False)
     return (f'<a class="lens-item tall" href="work.html#{p["id"]}" data-cat="{p["category"]}" aria-label="{e(t[0])}"{"" if v else preview_attr(p)}>'
-            f'{frame(p["cover_url"], p["scene"], p["seed"], "", t[0], v + title)}'
+            f'{frame(p["cover_url"], p["scene"], p["seed"], "", t[0], v + title, "(max-width: 760px) 60vw, 24vw")}'
             f'<span class="lens-cat mono">{T(*CATNAME[p["category"]])}</span></a>')
 
 
@@ -581,7 +655,7 @@ def bts_item(b):
     cat = b["tag"] if b["tag"] in CATNAME else "stills"
     return (f'<a class="lens-item tall lens-bts" href="{e(b["img"] or "#")}" data-photo="lens" data-cap-sv="{e(sv)}" data-cap-en="{e(en)}" '
             f'data-cat="{cat}" aria-label="{e(label)}"{attrs}>'
-            f'{frame(b["img"], "studio", 7, "", sv, loop + title)}{tag_html}</a>')
+            f'{frame(b["img"], "studio", 7, "", sv, loop + title, "(max-width: 760px) 60vw, 24vw")}{tag_html}</a>')
 
 
 # projects first, with a behind-the-scenes picture after every second one; any left over go at the end
@@ -617,7 +691,10 @@ home = f'''<section class="hero">
   <div class="wrap">
     {HERO_REEL}<span class="reel-big" aria-hidden="true">{RT_ICON}</span><button class="reel-toggle" type="button" aria-pressed="false">{RT_ICON}<span class="rt-label rt-l-pause">{T("Pausa", "Pause")}</span><span class="rt-label rt-l-play">{T("Spela", "Play")}</span></button></div>
     <div class="hero-copy">
-      {T("Berättelser som rör sig", "Stories that move", "h1")}
+      <div class="hero-title">
+        {T("Film och foto från Stockholm", "Film and photography from Stockholm", "h1")}
+        {T("Varumärkesfilm, idrott, evenemang och bröllop.", "Brand films, sport, events and weddings.", "p", 'class="hero-sub"')}
+      </div>
       {BOOK_BTN}
     </div>
   </div>
@@ -628,7 +705,7 @@ home = f'''<section class="hero">
     {frame(media_url(SETTINGS.get("behind_image")) or PORTRAIT, "interview", 61, "ratio-4x5 behind-portrait", "Mikael Edström")}
     <div class="stack behind-copy">
       {T("Bakom kameran", "Behind the camera", "span", 'class="eyebrow"')}
-      {T("Lugn på plats, noggrann i efterarbetet", "Calm on location, meticulous in post-production", "h2")}
+      {T("Från idé till färdig film", "From idea to final cut", "h2")}
       {T("Varje projekt börjar med en idé, långt innan kameran kommer fram. Först när känslan du är ute efter är tydlig börjar arbetet.", "Every project starts with an idea, long before the camera comes out. The work begins once the feeling you're after is clear.", "p", 'class="lede"')}
       <a class="btn behind-link" href="about.html">{T("Läs om ME Motion", "About ME Motion")}{ARROW}</a>
     </div>
@@ -651,17 +728,16 @@ home = f'''<section class="hero">
 <section class="doing-sec">
   <div class="wrap doing">
     <div class="doing-intro">
-      {T("Vad jag gör", "What I do", "span", 'class="eyebrow"')}
-      {T("Stora som små uppdrag", "Projects big and small", "h2")}
+      {T("Tjänster", "Services", "h2")}
       {T("Reklamfilm, intervjuer, en YouTube-serie, en match eller ett bröllop i skärgården. Uppdragen ser olika ut, men alla börjar med samma fråga: vad ska bilderna göra för dig?", "A commercial, interviews, a YouTube series, a match or a wedding in the archipelago. Every project looks different, but they all start with the same question: what should the footage do for you?", "p")}
-      {T("Jag planerar, filmar och klipper själv. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.", "I plan, film and edit everything myself. That means short decision paths and a film that holds together all the way from idea to delivery.", "p")}
+      {T("Planering, inspelning och klippning sker i egen regi. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.", "Planning, filming and editing are all done in-house. That means short decision paths and a film that holds together from idea to delivery.", "p")}
     </div>
     <div class="doing-side">
       <ul class="doing-list">
-        <li data-cat="business"><a href="services.html#business-panel"><span class="doing-num">01</span><span class="doing-text">{T("Företag", "Companies", "strong")}{T("Reklam- och varumärkesfilm, intervjuer, YouTube, klipp för sociala medier och produktbilder.", "Commercials and brand films, interviews, YouTube, social media clips and product photography.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
-        <li data-cat="event"><a href="services.html#event-panel"><span class="doing-num">02</span><span class="doing-text">{T("Evenemang och idrott", "Events and sport", "strong")}{T("Konferenser, lanseringar, matcher och fester, fångade medan de pågår.", "Conferences, launches, matches and parties, captured as they happen.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
-        <li data-cat="wedding"><a href="services.html#wedding-panel"><span class="doing-num">03</span><span class="doing-text">{T("Bröllop", "Weddings", "strong")}{T("Film och foto från vigseln till sista dansen.", "Film and photography from the ceremony to the last dance.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
-        <li data-cat="drone"><a href="services.html#idea"><span class="doing-num">04</span><span class="doing-text">{T("Drönare", "Drone", "strong")}{T("Flygbilder över skärgård, fastigheter och evenemang, där det är tillåtet att flyga.", "Aerial footage of the archipelago, properties and events, wherever flying is permitted.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
+        <li data-cat="business"><a href="services.html#business-panel"><span class="doing-text">{T("Företag", "Companies", "strong")}{T("Reklam- och varumärkesfilm, intervjuer, YouTube, klipp för sociala medier och produktbilder.", "Commercials and brand films, interviews, YouTube, social media clips and product photography.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
+        <li data-cat="event"><a href="services.html#event-panel"><span class="doing-text">{T("Evenemang och idrott", "Events and sport", "strong")}{T("Konferenser, lanseringar, matcher och fester, fångade medan de pågår.", "Conferences, launches, matches and parties, captured as they happen.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
+        <li data-cat="wedding"><a href="services.html#wedding-panel"><span class="doing-text">{T("Bröllop", "Weddings", "strong")}{T("Film och foto från vigseln till sista dansen.", "Film and photography from the ceremony to the last dance.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
+        <li data-cat="drone"><a href="services.html#idea"><span class="doing-text">{T("Drönare", "Drone", "strong")}{T("Flygbilder över skärgård, fastigheter och evenemang, där det är tillåtet att flyga.", "Aerial footage of the archipelago, properties and events, wherever flying is permitted.", "span")}</span><span class="doing-arrow" aria-hidden="true">→</span></a></li>
       </ul>
       <p class="doing-note">{T("Något helt annat i tankarna?", "Something else entirely in mind?")} <a href="contact.html">{T("Berätta om det", "Tell me about it")}</a></p>
     </div>
@@ -675,7 +751,7 @@ home = f'''<section class="hero">
 
 
 '''
-page("index.html", BRAND, BRAND, "home", home, full=False)
+page("index.html", f"{BRAND} · Film och foto i Stockholm", f"{BRAND} · Film and photography in Stockholm", "home", home, full=False)
 
 # ---------------- WORK ----------------
 SECTION[0] = "work"
@@ -685,7 +761,6 @@ chips = [("all", "Alla", "All"), ("wedding", "Bröllop", "Weddings"), ("business
          ("event", "Evenemang", "Events"), ("drone", "Drönare", "Drone"), ("stills", "Övrigt", "Other")]
 chip_html = "".join(f'<button class="chip" data-filter="{f}" aria-pressed="{"true" if f == "all" else "false"}">{T(sv, en)}</button>' for f, sv, en in chips)
 work = f'''<div class="wrap page-hero">
-  {T("Arbeten", "Work", "span", 'class="eyebrow"')}
   {T("Projekt", "Projects", "h1")}
   {T("Ett urval av projekt. Öppna ett för att se allt material och läsa berättelsen bakom.", "A selection of projects. Open one to see it in full and read the story behind it.", "p", 'class="lede"')}
 </div>
@@ -722,6 +797,15 @@ SECTION[0] = "services"
 SVC_IMG = {k: media_url(SETTINGS.get(f"service_{k}_image")) for k in ("business", "event", "wedding")}
 
 
+def recent_work(cat, n=3):
+    """Links to the latest projects of one kind, so the box shows real work next to the offer."""
+    ps = [p for p in PROJECTS if p["category"] == cat][:n]
+    if not ps:
+        return ""
+    links = " · ".join(f'<a href="work.html#{p["id"]}">{T(*[e(x) for x in two(p, "title")], edit=False)}</a>' for p in ps)
+    return f'<p class="svc-recent">{T("Senaste uppdrag:", "Recent work:")} {links}</p>'
+
+
 def svc_panel(pid, scene, seed, eb, title, intro, lis, btn):
     lis_html = "".join(f"<li>{T(sv, en)}</li>" for sv, en in lis)
     return f'''<article class="svc" id="{pid}-panel">
@@ -731,6 +815,7 @@ def svc_panel(pid, scene, seed, eb, title, intro, lis, btn):
         {T(*title, "h2")}
         {T(*intro, "p", 'class="lede"')}
         <div class="w-panel"><ul>{lis_html}</ul></div>
+        {recent_work(pid)}
         {T("Pris enligt offert, utifrån projektets omfattning.", "Price on request, shaped around the scope of the project.", "p", 'class="note"')}
         <div class="actions"><a class="btn primary" href="contact.html">{T(*btn)}{ARROW}</a></div>
       </div>
@@ -743,8 +828,8 @@ biz_panel = svc_panel("business", "interview", 12, ("Företag", "Companies"), ("
         ("YouTube och korta klipp för sociala medier", "YouTube and short clips for social media"),
         ("Intervjuer och rekryteringsfilm", "Interviews and recruitment film"),
         ("Porträtt och produktbilder för webb och press", "Portraits and product images for web and press")], ("Berätta om projektet", "Tell me about the project"))
-evt_panel = svc_panel("event", "event", 23, ("Evenemang", "Events"), ("Ögonblicket", "The moment"),
-    ("Lanseringar, konferenser, fester och sport, fångade medan de pågår.", "Launches, conferences, parties and sport, captured as they happen."), [
+evt_panel = svc_panel("event", "event", 23, ("Evenemang och idrott", "Events and sport"), ("Tävlingar, matcher och lanseringar", "Races, matches and launches"),
+    ("Motorsport, idrott, lanseringar och konferenser, fångade medan de pågår.", "Motorsport, sport, launches and conferences, captured as they happen."), [
         ("En film som fångar stämningen", "A film that captures the atmosphere"),
         ("Ett kort klipp för sociala medier samma vecka", "A short social clip the same week"),
         ("Bilder redo att publicera dagen efter", "Images ready to post the next day"),
@@ -846,7 +931,7 @@ def seg(group, opts, default):
 
 
 wedding = f'''<article class="svc wedding" id="wedding-panel">
-      {frame(SVC_IMG["wedding"], "wedding", 44, "", "Weddings")}
+      {frame(SVC_IMG["wedding"], "wedding", 44, "", "Weddings", "", "(max-width: 760px) 100vw, 80vw")}
       <div class="wedding-body wedding-split">
         <div class="w-left">
           {T("Bröllop", "Weddings", "span", 'class="eyebrow"')}
@@ -882,7 +967,6 @@ tabs_html = '<div class="seg svc-tabs" role="tablist">' + "".join(
     f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if k == "business" else "false"}" aria-pressed="{"true" if k == "business" else "false"}">{T(sv, en)}</button>' for k, sv, en in TABS) + '</div>'
 
 services = f'''<div class="wrap page-hero">
-  {T("Tjänster", "Services", "span", 'class="eyebrow"')}
   {T("Så går ett samarbete till", "Ways to work together", "h1")}
   {T("Allt görs i egen regi, och du är med i varje steg.", "Everything is made in-house, and you're involved in every step.", "p", 'class="lede"')}
 </div>
@@ -897,7 +981,7 @@ services = f'''<div class="wrap page-hero">
     <div class="idea" id="idea">
       <div class="stack">
         {T("Har du en annan idé?", "Have a different idea?", "h2")}
-        {T("Paketen är bara en utgångspunkt. Har du något annat i tankarna skräddarsys ett upplägg efter dig.", "The packages are only a starting point. If you have something else in mind, a setup is tailored to you.", "p", 'class="lede"')}
+        {T("Paketen är bara en utgångspunkt. Har du något annat i tankarna skräddarsyr jag ett upplägg efter dig.", "The packages are only a starting point. If you have something else in mind, I'll tailor a setup to you.", "p", 'class="lede"')}
       </div>
       <a class="btn primary" href="contact.html">{T("Kontakta mig", "Contact me")}{ARROW}</a>
     </div>
@@ -950,21 +1034,22 @@ about = f'''<section>
   <div class="wrap founder-grid">
     {frame(PORTRAIT, "interview", 61, "ratio-4x5", "Mikael Edström", "" if PORTRAIT else vf(meta="4:5"))}
     <div class="stack founder-copy">
-      {T("Grundaren", "The founder", "span", 'class="eyebrow"')}
+      {T("Filmare och fotograf · Stockholm", "Filmmaker and photographer · Stockholm", "span", 'class="eyebrow"')}
       {T("Mikael Edström", "Mikael Edström", "h1", 'class="founder-name"')}
-      {T("ME Motion är en studio för visuellt berättande i Stockholm, grundad av Mikael Edström. Uppdragen spänner från företagsfilm och evenemang till bröllop, med samma krav på hantverk oavsett vad det gäller.", "ME Motion is a visual storytelling studio in Stockholm, founded by Mikael Edström. The work spans company films, events and weddings, held to the same standard whatever the assignment.", "p", 'class="lede"')}
-      {T("Mikael kombinerar tekniskt kunnande med ett öga för detaljer. Planering och efterarbete får lika mycket omsorg som inspelningen, och målet är bilder som håller även när man ser dem en andra gång.", "Mikael combines technical precision with an eye for detail. Planning and post-production get as much care as the shoot, with the aim of images that still hold up on a second watch.", "p", 'class="lede"')}
+      {T("Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.", "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings.", "p", 'class="lede"')}
+      {T("Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.", "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch.", "p", 'class="lede"')}
+      <div class="clients">{T("Uppdragsgivare i urval", "Selected clients", "span", 'class="eyebrow"')}{T("Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge", "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge", "p", 'class="client-list"')}</div>
     </div>
   </div>
 </section>
 
 <section class="approach-sec">
   <div class="wrap">
-    <div class="section-head">{T("Om arbetet", "About the work", "span", 'class="eyebrow"')}{T("Arbetssätt", "The approach", "h2")}</div>
+    <div class="section-head">{T("Arbetssätt", "Approach", "h2")}</div>
     <ol class="approach">
-      <li><span class="approach-num">01</span>{T('Varje uppdrag får sin egen ton', 'Every project finds its own tone', "h3")}{T('Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.', 'No two projects are alike. The look is shaped by what needs to be told, not the other way around.', "p")}</li>
-      <li><span class="approach-num">02</span>{T('Rätt format från början', 'The right format from the start', "h3")}{T('Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.', 'Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media.', "p")}</li>
-      <li><span class="approach-num">03</span>{T('Detaljerna gör helheten', 'The details make the whole', "h3")}{T('Ljus, ljud och klipp får samma omsorg som själva inspelningen.', 'Light, sound and cut get the same care as the shoot itself.', "p")}</li>
+      <li>{T('Varje uppdrag får sin egen ton', 'Every project finds its own tone', "h3")}{T('Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.', 'No two projects are alike. The look is shaped by what needs to be told, not the other way around.', "p")}</li>
+      <li>{T('Rätt format från början', 'The right format from the start', "h3")}{T('Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.', 'Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media.', "p")}</li>
+      <li>{T('Detaljerna gör helheten', 'The details make the whole', "h3")}{T('Ljus, ljud och klipp får samma omsorg som själva inspelningen.', 'Light, sound and cut get the same care as the shoot itself.', "p")}</li>
     </ol>
   </div>
 </section>
@@ -1003,15 +1088,15 @@ def opt(sv, en):
 
 
 faq = [("Hur långt i förväg behöver jag boka?", "How far in advance do I need to book?",
-        "Vanligtvis rekommenderas att boka 6–9 månader i förväg. Men även med kort varsel går det ofta att lösa, så hör av dig ändå.",
-        "It's usually recommended to book 6–9 months ahead. But even at short notice it can often be arranged, so get in touch anyway."),
-       ("Hur hittar ni berättelsen?", "How do you find the story?",
-        "Genom att lyssna först. Innan kameran kommer fram pratar man igenom vad och vilka som är viktiga, och vad du vill känna när du ser resultatet. Berättelsen finns oftast redan där. Uppgiften är att se den.",
-        "By listening first. Before the camera comes out, the conversation covers what matters, who matters and what you want to feel when you look back on it. The story is usually already there. The job is to notice it."),
+        "Bröllop bokas ofta 6–9 månader i förväg, särskilt lördagar på sommaren. Företagsfilm och evenemang går oftast att lösa med några veckors varsel. Hör av dig även om det är bråttom.",
+        "Weddings are often booked 6–9 months ahead, especially summer Saturdays. Company films and events can usually be arranged with a few weeks' notice. Get in touch even if it's urgent."),
+       ("Hur hittar du berättelsen?", "How do you find the story?",
+        "Genom att lyssna först. Innan kameran kommer fram pratar vi igenom vad och vilka som är viktiga, och vad du vill känna när du ser resultatet. Berättelsen finns oftast redan där. Mitt jobb är att se den.",
+        "By listening first. Before the camera comes out, we talk through what matters, who matters and what you want to feel when you see the result. The story is usually already there. My job is to notice it."),
        ("Hur mycket behöver jag planera själv?", "How much of the planning do I need to do?",
-        "Väldigt lite. Berätta vad som känns viktigt för dig, så tar ME Motion hand om upplägget, tiderna och detaljerna.",
-        "Very little. Share whatever feels important to you, and ME Motion takes care of the plan, the timing and the details."),
-       ("Jobbar ni utanför Stockholm?", "Do you work outside Stockholm?",
+        "Väldigt lite. Berätta vad som känns viktigt för dig, så tar jag hand om upplägget, tiderna och detaljerna.",
+        "Very little. Share whatever feels important to you, and I'll take care of the plan, the timing and the details."),
+       ("Jobbar du utanför Stockholm?", "Do you work outside Stockholm?",
         "Ja, både i Sverige och utomlands. Resekostnaden beror på avstånd och färdsätt och finns alltid med i offerten.",
         "Yes, both in Sweden and abroad. Travel costs depend on the distance and the way of travel, and they're always part of your quote."),
        ("Vad får jag när allt är klart?", "What do I get in the end?",
@@ -1022,7 +1107,6 @@ faq_html = "\n          ".join(
     for i, (qs, qe, as_, ae) in enumerate(faq))
 
 contact = f'''<div class="wrap page-hero">
-  {T("Kontakt", "Contact", "span", 'class="eyebrow"')}
   {T("Kontakta mig", "Contact me", "h1")}
   {T("Berätta lite om vad du planerar. Datumet får gärna vara ungefärligt. Alla meddelanden läses och besvaras personligen.", "Share a little about what you're planning. The date can be rough. Every message is read and answered personally.", "p", 'class="lede"')}
 </div>
@@ -1048,7 +1132,7 @@ contact = f'''<div class="wrap page-hero">
           <div class="field"><label for="phone">{T("Telefon (valfritt)", "Phone (optional)")}</label><input id="phone" type="tel" autocomplete="tel"></div>
           <div class="field"><label for="date">{T("Datum", "Date")}</label><input id="date" type="date"><span class="err" id="date-err" hidden>{T("Välj ett datum från idag och framåt.", "Pick a date from today onwards.")}</span></div>
         </div>
-        <div class="field"><label for="location">{T("Plats", "Location")}</label><input id="location" data-sv-placeholder="t.ex. Grand Hôtel, Stockholm" data-en-placeholder="e.g. Grand Hôtel, Stockholm" placeholder="t.ex. Grand Hôtel, Stockholm"></div>
+        <div class="field"><label for="location">{T("Plats", "Location")}</label><input id="location" data-sv-placeholder="t.ex. Mantorp Park eller ert kontor" data-en-placeholder="e.g. Mantorp Park or your office" placeholder="t.ex. Mantorp Park eller ert kontor"></div>
         <div class="field"><label for="message">{T("Berätta mer", "The details")}</label><textarea id="message" data-sv-placeholder="Kort om projektet: vad det gäller, ungefär hur stort det är och annat som är bra att veta." data-en-placeholder="A few lines about the project: what it is, roughly how big, and anything else that's good to know." placeholder="Kort om projektet: vad det gäller, ungefär hur stort det är och annat som är bra att veta."></textarea><span class="err" id="message-err" hidden>{T("Skriv några rader om vad du planerar.", "Write a few lines about what you're planning.")}</span></div>
         <div><button class="btn primary" type="submit">{T("Skicka meddelande", "Send message")}{ARROW}</button></div>
       </form>

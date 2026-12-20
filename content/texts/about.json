@@ -1,9 +1,9 @@
 {
   "about_001": {
-    "orig": "Grundaren",
-    "orig_en": "The founder",
-    "sv": "Grundaren",
-    "en": "The founder"
+    "orig": "Filmare och fotograf · Stockholm",
+    "orig_en": "Filmmaker and photographer · Stockholm",
+    "sv": "Filmare och fotograf · Stockholm",
+    "en": "Filmmaker and photographer · Stockholm"
   },
   "about_002": {
     "orig": "Mikael Edström",
@@ -12,78 +12,84 @@
     "en": "Mikael Edström"
   },
   "about_003": {
-    "orig": "ME Motion är en studio för visuellt berättande i Stockholm, grundad av Mikael Edström. Uppdragen spänner från företagsfilm och evenemang till bröllop, med samma krav på hantverk oavsett vad det gäller.",
-    "orig_en": "ME Motion is a visual storytelling studio in Stockholm, founded by Mikael Edström. The work spans company films, events and weddings, held to the same standard whatever the assignment.",
-    "sv": "ME Motion är en studio för visuellt berättande i Stockholm, grundad av Mikael Edström. Uppdragen spänner från företagsfilm och evenemang till bröllop, med samma krav på hantverk oavsett vad det gäller.",
-    "en": "ME Motion is a visual storytelling studio in Stockholm, founded by Mikael Edström. The work spans company films, events and weddings, held to the same standard whatever the assignment."
+    "orig": "Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
+    "orig_en": "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings.",
+    "sv": "Jag är filmare och fotograf i Stockholm och grundare av ME Motion. Uppdragen spänner över varumärkesfilm, idrott, evenemang och bröllop.",
+    "en": "I'm a filmmaker and photographer based in Stockholm, and the founder of ME Motion. The work spans brand films, sport, events and weddings."
   },
   "about_004": {
-    "orig": "Mikael kombinerar tekniskt kunnande med ett öga för detaljer. Planering och efterarbete får lika mycket omsorg som inspelningen, och målet är bilder som håller även när man ser dem en andra gång.",
-    "orig_en": "Mikael combines technical precision with an eye for detail. Planning and post-production get as much care as the shoot, with the aim of images that still hold up on a second watch.",
-    "sv": "Mikael kombinerar tekniskt kunnande med ett öga för detaljer. Planering och efterarbete får lika mycket omsorg som inspelningen, och målet är bilder som håller även när man ser dem en andra gång.",
-    "en": "Mikael combines technical precision with an eye for detail. Planning and post-production get as much care as the shoot, with the aim of images that still hold up on a second watch."
+    "orig": "Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.",
+    "orig_en": "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch.",
+    "sv": "Oavsett uppdrag gäller samma krav på bild, ljud och berättande. Målet är bilder som håller även när man ser dem en andra gång.",
+    "en": "Whatever the brief, the same standard applies to image, sound and storytelling. The aim is images that still hold up on a second watch."
   },
   "about_005": {
-    "orig": "Om arbetet",
-    "orig_en": "About the work",
-    "sv": "Om arbetet",
-    "en": "About the work"
+    "orig": "Uppdragsgivare i urval",
+    "orig_en": "Selected clients",
+    "sv": "Uppdragsgivare i urval",
+    "en": "Selected clients"
   },
   "about_006": {
-    "orig": "Arbetssätt",
-    "orig_en": "The approach",
-    "sv": "Arbetssätt",
-    "en": "The approach"
+    "orig": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
+    "orig_en": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
+    "sv": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge",
+    "en": "Yamaha Motor Scandinavia · Alova · Road to Åland · The Distinguished Gentleman's Ride · Recharge"
   },
   "about_007": {
+    "orig": "Arbetssätt",
+    "orig_en": "Approach",
+    "sv": "Arbetssätt",
+    "en": "Approach"
+  },
+  "about_008": {
     "orig": "Varje uppdrag får sin egen ton",
     "orig_en": "Every project finds its own tone",
     "sv": "Varje uppdrag får sin egen ton",
     "en": "Every project finds its own tone"
   },
-  "about_008": {
+  "about_009": {
     "orig": "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.",
     "orig_en": "No two projects are alike. The look is shaped by what needs to be told, not the other way around.",
     "sv": "Inget uppdrag är det andra likt. Uttrycket formas efter det som ska berättas, inte tvärtom.",
     "en": "No two projects are alike. The look is shaped by what needs to be told, not the other way around."
   },
-  "about_009": {
+  "about_010": {
     "orig": "Rätt format från början",
     "orig_en": "The right format from the start",
     "sv": "Rätt format från början",
     "en": "The right format from the start"
   },
-  "about_010": {
+  "about_011": {
     "orig": "Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.",
     "orig_en": "Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media.",
     "sv": "Materialet levereras i de format det ska användas i, från bred film till stående klipp för sociala medier.",
     "en": "Everything is delivered in the formats it will be used in, from widescreen film to vertical clips for social media."
   },
-  "about_011": {
+  "about_012": {
     "orig": "Detaljerna gör helheten",
     "orig_en": "The details make the whole",
     "sv": "Detaljerna gör helheten",
     "en": "The details make the whole"
   },
-  "about_012": {
+  "about_013": {
     "orig": "Ljus, ljud och klipp får samma omsorg som själva inspelningen.",
     "orig_en": "Light, sound and cut get the same care as the shoot itself.",
     "sv": "Ljus, ljud och klipp får samma omsorg som själva inspelningen.",
     "en": "Light, sound and cut get the same care as the shoot itself."
   },
-  "about_013": {
+  "about_014": {
     "orig": "Har du ett projekt på gång?",
     "orig_en": "Got a project in mind?",
     "sv": "Har du ett projekt på gång?",
     "en": "Got a project in mind?"
   },
-  "about_014": {
+  "about_015": {
     "orig": "Stockholm, Sverige",
     "orig_en": "Stockholm, Sweden",
     "sv": "Stockholm, Sverige",
     "en": "Stockholm, Sweden"
   },
-  "about_015": {
+  "about_016": {
     "orig": "Skicka ett meddelande",
     "orig_en": "Send a message",
     "sv": "Skicka ett meddelande",

@@ -36,120 +36,114 @@
     "en": "Play"
   },
   "home_007": {
-    "orig": "Berättelser som rör sig",
-    "orig_en": "Stories that move",
-    "sv": "Berättelser som berör",
-    "en": "Stories that move"
+    "orig": "Film och foto från Stockholm",
+    "orig_en": "Film and photography from Stockholm",
+    "sv": "Film och foto från Stockholm",
+    "en": "Film and photography from Stockholm"
   },
   "home_008": {
+    "orig": "Varumärkesfilm, idrott, evenemang och bröllop.",
+    "orig_en": "Brand films, sport, events and weddings.",
+    "sv": "Varumärkesfilm, idrott, evenemang och bröllop.",
+    "en": "Brand films, sport, events and weddings."
+  },
+  "home_009": {
     "orig": "Bakom kameran",
     "orig_en": "Behind the camera",
     "sv": "Bakom kameran",
     "en": "Behind the camera"
   },
-  "home_009": {
-    "orig": "Lugn på plats, noggrann i efterarbetet",
-    "orig_en": "Calm on location, meticulous in post-production",
-    "sv": "Lugn på plats, noggrann i efterarbetet",
-    "en": "Calm on location, meticulous in post-production"
-  },
   "home_010": {
+    "orig": "Från idé till färdig film",
+    "orig_en": "From idea to final cut",
+    "sv": "Från idé till färdig film",
+    "en": "From idea to final cut"
+  },
+  "home_011": {
     "orig": "Varje projekt börjar med en idé, långt innan kameran kommer fram. Först när känslan du är ute efter är tydlig börjar arbetet.",
     "orig_en": "Every project starts with an idea, long before the camera comes out. The work begins once the feeling you're after is clear.",
     "sv": "Varje projekt börjar med en idé, långt innan kameran kommer fram. Först när känslan du är ute efter är tydlig börjar arbetet.",
     "en": "Every project starts with an idea, long before the camera comes out. The work begins once the feeling you're after is clear."
   },
-  "home_011": {
+  "home_012": {
     "orig": "Läs om ME Motion",
     "orig_en": "About ME Motion",
     "sv": "Läs om ME Motion",
     "en": "About ME Motion"
   },
-  "home_012": {
+  "home_013": {
     "orig": "Utvalda projekt",
     "orig_en": "Selected work",
     "sv": "Utvalda projekt",
     "en": "Selected work"
   },
-  "home_013": {
+  "home_014": {
     "orig": "Genom linsen",
     "orig_en": "Through the lens",
     "sv": "Genom linsen",
     "en": "Through the lens"
   },
-  "home_014": {
-    "orig": "Vad jag gör",
-    "orig_en": "What I do",
-    "sv": "Vad jag gör",
-    "en": "What I do"
-  },
   "home_015": {
-    "orig": "Stora som små uppdrag",
-    "orig_en": "Projects big and small",
-    "sv": "Stora som små uppdrag",
-    "en": "Projects big and small"
-  },
-  "home_016": {
     "orig": "Reklamfilm, intervjuer, en YouTube-serie, en match eller ett bröllop i skärgården. Uppdragen ser olika ut, men alla börjar med samma fråga: vad ska bilderna göra för dig?",
     "orig_en": "A commercial, interviews, a YouTube series, a match or a wedding in the archipelago. Every project looks different, but they all start with the same question: what should the footage do for you?",
     "sv": "Reklamfilm, intervjuer, en YouTube-serie, en match eller ett bröllop i skärgården. Uppdragen ser olika ut, men alla börjar med samma fråga: vad ska bilderna göra för dig?",
     "en": "A commercial, interviews, a YouTube series, a match or a wedding in the archipelago. Every project looks different, but they all start with the same question: what should the footage do for you?"
   },
-  "home_017": {
-    "orig": "Jag planerar, filmar och klipper själv. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.",
-    "orig_en": "I plan, film and edit everything myself. That means short decision paths and a film that holds together all the way from idea to delivery.",
-    "sv": "Jag planerar, filmar och klipper själv. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.",
-    "en": "I plan, film and edit everything myself. That means short decision paths and a film that holds together all the way from idea to delivery."
+  "home_016": {
+    "orig": "Planering, inspelning och klippning sker i egen regi. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.",
+    "orig_en": "Planning, filming and editing are all done in-house. That means short decision paths and a film that holds together from idea to delivery.",
+    "sv": "Planering, inspelning och klippning sker i egen regi. Det ger korta beslutsvägar och en film som håller ihop hela vägen från idé till leverans.",
+    "en": "Planning, filming and editing are all done in-house. That means short decision paths and a film that holds together from idea to delivery."
   },
-  "home_018": {
+  "home_017": {
     "orig": "Reklam- och varumärkesfilm, intervjuer, YouTube, klipp för sociala medier och produktbilder.",
     "orig_en": "Commercials and brand films, interviews, YouTube, social media clips and product photography.",
     "sv": "Reklam- och varumärkesfilm, intervjuer, YouTube, klipp för sociala medier och produktbilder.",
     "en": "Commercials and brand films, interviews, YouTube, social media clips and product photography."
   },
-  "home_019": {
+  "home_018": {
     "orig": "Evenemang och idrott",
     "orig_en": "Events and sport",
     "sv": "Evenemang och idrott",
     "en": "Events and sport"
   },
-  "home_020": {
+  "home_019": {
     "orig": "Konferenser, lanseringar, matcher och fester, fångade medan de pågår.",
     "orig_en": "Conferences, launches, matches and parties, captured as they happen.",
     "sv": "Konferenser, lanseringar, matcher och fester, fångade medan de pågår.",
     "en": "Conferences, launches, matches and parties, captured as they happen."
   },
-  "home_021": {
+  "home_020": {
     "orig": "Bröllop",
     "orig_en": "Weddings",
     "sv": "Bröllop",
     "en": "Weddings"
   },
-  "home_022": {
+  "home_021": {
     "orig": "Film och foto från vigseln till sista dansen.",
     "orig_en": "Film and photography from the ceremony to the last dance.",
     "sv": "Film och foto från vigseln till sista dansen.",
     "en": "Film and photography from the ceremony to the last dance."
   },
-  "home_023": {
+  "home_022": {
     "orig": "Drönare",
     "orig_en": "Drone",
     "sv": "Drönare",
     "en": "Drone"
   },
-  "home_024": {
+  "home_023": {
     "orig": "Flygbilder över skärgård, fastigheter och evenemang, där det är tillåtet att flyga.",
     "orig_en": "Aerial footage of the archipelago, properties and events, wherever flying is permitted.",
     "sv": "Flygbilder över skärgård, fastigheter och evenemang, där det är tillåtet att flyga.",
     "en": "Aerial footage of the archipelago, properties and events, wherever flying is permitted."
   },
-  "home_025": {
+  "home_024": {
     "orig": "Något helt annat i tankarna?",
     "orig_en": "Something else entirely in mind?",
     "sv": "Något helt annat i tankarna?",
     "en": "Something else entirely in mind?"
   },
-  "home_026": {
+  "home_025": {
     "orig": "Berätta om det",
     "orig_en": "Tell me about it",
     "sv": "Berätta om det",

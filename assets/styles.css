@@ -1463,3 +1463,33 @@ a.bts-item:hover img { opacity: .85; }
 .behind-portrait > img, .founder-grid > .frame > img { object-position: 50% 15%; }
 /* Round 19: the About page now opens with the founder, his name is the page heading at the old size */
 .founder-name { font-size: clamp(1.7rem, 3.6vw, 2.8rem); }
+
+/* ================= Round 22: readability, tap targets, hero line, About hierarchy ================= */
+/* Small labels are at least 13px, with a little less letter spacing so they stay easy to read */
+.eyebrow, .field label, .flabel, .pick-label, .site-footer h4, .dl dt, .lens-cat, .clip-meta .mono, .side-foot .mono, .site-footer .legal, .about-place { font-size: 0.8125rem; letter-spacing: 0.08em; }
+.chip, .seg button, .pick-seg button, .form-seg button, .lang-switch button, .svc-grid .pick-seg button, #occasion .sub .seg button, .chips-multi button { font-size: 0.8125rem; }
+.svc-grid .btn { font-size: 0.8125rem; }
+/* On touch screens every button is at least 44px tall, the size a finger can hit */
+@media (pointer: coarse) {
+  .chip, .lang-switch button, .seg button, .pick-seg button, .form-seg button, .svc-grid .pick-seg button, #occasion .sub .seg button, .chips-multi button { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .doing-note a, .svc-recent a, .about-place a { display: inline-block; padding-block: 10px; }
+}
+/* Home: the line under the big heading says what the studio does */
+.hero .hero-title { min-width: 0; }
+.hero .hero-sub { margin: clamp(12px, 1.6vw, 20px) 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.45; }
+/* Home: the list of services without 01–04 */
+.doing-list a { grid-template-columns: minmax(0, 1fr) auto; }
+/* Services: recent projects in the company and event boxes */
+.svc-recent { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.svc-recent a { color: var(--fg); text-underline-offset: 3px; }
+/* About: modest headings, larger and clearer text under them, no numbers */
+.approach li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.approach h3 { font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.6rem); line-height: 1.15; }
+.approach p { font-size: 1.05rem; line-height: 1.55; color: color-mix(in srgb, var(--fg) 78%, transparent); max-width: 52ch; }
+@media (max-width: 760px) { .approach li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .approach li p { grid-column: auto; } }
+/* About: the closing heading breaks between words, never inside one ("PRO-JEKT") */
+.about-contact h2 { -webkit-hyphens: manual; hyphens: manual; }
+/* About: a quiet list of selected clients under the bio */
+.founder-copy .clients { display: grid; gap: 6px; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.founder-copy .client-list { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
